@@ -99,7 +99,11 @@ A folder holds at most six code files. When a seventh arrives, split the folder 
    `Program.cs`, and add the `Application` assembly to `Composition/MediatorSetup.cs`.
 4. Create the first migration:
    `dotnet ef migrations add Initial --project src/Modules/<Name>/<Name>.Infrastructure --startup-project src/Host/Host.Api --context <Name>DbContext --output-dir Persistence/Migrations`.
-5. Add the module name to `Modules` in `tests/ArchitectureTests/Repository.cs` so the boundary tests cover it, and write an ADR
+5. If the module offers tools to AI clients, add a sixth project `<Name>.Mcp` (references: own `Application`, any
+   `Contracts`, `BuildingBlocks.Api`, `ModelContextProtocol.AspNetCore`) and call its `Add<Name>Mcp()` from
+   `Add<Name>Module` ([ADR 0013](docs/decisions/0013-ai-adapters-by-direction.md)). A model client goes into
+   `Infrastructure` behind a port in `Application`.
+6. Add the module name to `Modules` in `tests/ArchitectureTests/Repository.cs` so the boundary tests cover it, and write an ADR
    if the module brings a new external system or way of running work.
 
 ## Talk to another module

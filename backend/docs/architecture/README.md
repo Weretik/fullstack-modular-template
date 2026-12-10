@@ -34,6 +34,7 @@ flowchart LR
 | `Infrastructure` | EF Core `DbContext`, configurations, migrations, seeding, adapters | own `Application`, `BuildingBlocks.Infrastructure` |
 | `Api` | Minimal API endpoints and the module entry class `<Name>Module` | own `Application` and `Infrastructure`, `BuildingBlocks.Api`, other modules' `Contracts` |
 | `Contracts` | What other modules may use: interfaces, DTOs, messages | nothing from other modules |
+| `Mcp` (optional) | MCP tools for AI clients: thin adapters from tool arguments to one command or query, and `Add<Name>Mcp()` ([ADR 0013](../decisions/0013-ai-adapters-by-direction.md)) | own `Application`, any `Contracts`, `BuildingBlocks.Api`, the MCP SDK |
 
 `Host.Api` only composes: it calls `Add<Name>Module` / `Map<Name>Module` for each module and sets up middleware,
 OpenAPI and the outbox tick endpoint. It contains no business logic.

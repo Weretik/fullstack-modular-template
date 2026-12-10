@@ -16,6 +16,7 @@ Architecture decision records: why the backend is built the way it is.
 | 0010 | [Source-generated Mediator with a validation pipeline](0010-mediator-pipeline.md) |
 | 0011 | [Folder rules enforced by tests](0011-folder-rules-enforced-by-tests.md) |
 | 0012 | [Rate limits on anonymous writes and sign-in](0012-rate-limits-on-anonymous-writes.md) |
+| 0013 | [AI adapters by direction: MCP tools in `<Module>.Mcp`, model clients in Infrastructure](0013-ai-adapters-by-direction.md) |
 
 ## Decisions that must have a record
 
@@ -24,6 +25,7 @@ Architecture decision records: why the backend is built the way it is.
 - A new way of running work (scheduled job, queue, broker, background process).
 - A change of database, hosting or authentication.
 - A rule that every change must follow.
+- Where AI adapters live and how AI clients sign in (MCP tools, model clients).
 
 New record: copy the newest file, take the next number, and keep the sections Context, Decision, Consequences. A record
 that is replaced stays, with its status changed to `superseded by NNNN`.

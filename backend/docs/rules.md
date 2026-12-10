@@ -6,6 +6,11 @@ fail the build when broken.
 ## Structure
 
 - A module is five projects: `Api`, `Application`, `Contracts`, `Domain`, `Infrastructure`. **(tested)**
+- AI adapters sit by direction ([ADR 0013](decisions/0013-ai-adapters-by-direction.md)). Inbound, an AI client
+  calls us over MCP: the tools live in the module's optional sixth project `<Module>.Mcp`, which references only its
+  own `Application`, any `Contracts`, `BuildingBlocks.Api` and the MCP SDK; one tool sends one command or query; the
+  host maps one `/mcp`. Outbound, we call a model: the client lives in `Infrastructure` behind an `Application` port.
+  **(tested)**
 - A module uses another module only through that module's `Contracts`. **(tested)**
 - `Domain` references no EF Core and no ASP.NET Core; `Application` references no `Infrastructure` or `Api`.
   **(tested)**
