@@ -118,7 +118,7 @@ move, not a rewrite:
 
 ## Author
 
-Built by [Vitaliy Tsiupin](https://www.linkedin.com/in/vitaliythupin/), full-stack .NET + React developer.
+Built by [Vitaliy Tsiupin](https://www.linkedin.com/in/vitaliy-tsiupin/), full-stack .NET + React developer.
 The same structure runs in production systems I build for clients.
 
 ## License
